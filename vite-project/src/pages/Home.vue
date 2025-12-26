@@ -13,10 +13,12 @@
 
 <script setup>
 // 为初学者重写：此脚本部分逐步注释并使用更直观的变量名
-import Navbar from '../components/Navbar.vue'
-import GoodsCart from '../components/GoodsCart.vue'
-import { ref, computed } from 'vue'
-import Pager from '../components/Pager.vue'
+import { ref, computed, defineAsyncComponent } from 'vue'
+
+// 懒加载组件，减少首屏加载时间
+const Navbar = defineAsyncComponent(() => import('../components/Navbar.vue'))
+const GoodsCart = defineAsyncComponent(() => import('../components/GoodsCart.vue'))
+const Pager = defineAsyncComponent(() => import('../components/Pager.vue'))
 
 // 1. 模拟一些商品数据（实际项目中这些数据通常从后端 API 获取）
 // 我们把每个商品作为一个对象放进数组：id、name、price、image

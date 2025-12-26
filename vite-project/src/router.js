@@ -3,18 +3,39 @@
 
 import { createRouter, createWebHistory } from 'vue-router'
 
-// 路由表：把路径映射到页面组件
+// 路由表：把路径映射到页面组件，使用Webpack魔法字符串进行代码分割
 const routes = [
   // 首页（商品列表）
-  { path: '/', component: () => import('./pages/Home.vue') },
+  { 
+    path: '/', 
+    component: () => import(/* webpackChunkName: "home" */ './pages/Home.vue'),
+    meta: { preload: true }
+  },
   // 商品详情：动态路由，:id 是占位符，可被任意商品 id 替换
-  { path: '/goods/:id', component: () => import('./pages/GoodsDetail.vue') },
+  { 
+    path: '/goods/:id', 
+    component: () => import(/* webpackChunkName: "goods-detail" */ './pages/GoodsDetail.vue'),
+    meta: { preload: true }
+  },
   // 登录与注册页面
-  { path: '/login', component: () => import('./pages/Login.vue') },
-  { path: '/register', component: () => import('./pages/Register.vue') },
+  { 
+    path: '/login', 
+    component: () => import(/* webpackChunkName: "auth" */ './pages/Login.vue')
+  },
+  { 
+    path: '/register', 
+    component: () => import(/* webpackChunkName: "auth" */ './pages/Register.vue')
+  },
   // 购物车与用户页
-  { path: '/cart', component: () => import('./pages/Cart.vue') },
-  { path: '/user', component: () => import('./pages/User.vue') }
+  { 
+    path: '/cart', 
+    component: () => import(/* webpackChunkName: "cart" */ './pages/Cart.vue'),
+    meta: { preload: true }
+  },
+  { 
+    path: '/user', 
+    component: () => import(/* webpackChunkName: "user" */ './pages/User.vue')
+  }
 ]
 
 // 创建 router 实例并导出

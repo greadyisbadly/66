@@ -1,6 +1,6 @@
 <template>
   <el-card class="goods-card" shadow="hover">
-    <img :src="goods.image" alt="商品图片" class="goods-img" />
+    <LazyImage :src="goods.image" alt="商品图片" image-class="goods-img" />
     <div class="goods-info">
       <h3>{{ goods.name }}</h3>
       <p class="price">¥{{ goods.price }}</p>
@@ -11,10 +11,11 @@
 </template>
 
 <script setup>
-// 作用：显示单个商品卡片，并实现“加入购物车”和“查看详情”按钮功能
+// 作用：显示单个商品卡片，并实现"加入购物车"和"查看详情"按钮功能
 import { useRouter } from 'vue-router'
 import { useCartStore } from '../pinia'
 import { ElMessage } from 'element-plus'
+import LazyImage from './LazyImage.vue'
 
 // 1. 获取路由和购物车 store（Pinia）实例
 const router = useRouter()
@@ -28,7 +29,7 @@ const props = defineProps({
   }
 })
 
-// 3. 点击“加入购物车”按钮时执行：
+// 3. 点击"加入购物车"按钮时执行：
 //    - 调用 cartStore.addGoods 将商品加入购物车
 //    - 使用 Element Plus 的提示组件显示成功信息
 const handleAdd = () => {
@@ -36,7 +37,7 @@ const handleAdd = () => {
   ElMessage.success('加入购物车成功！')
 }
 
-// 4. 点击“查看详情”按钮时执行：
+// 4. 点击"查看详情"按钮时执行：
 //    - 使用 router.push 编程式导航到详情页，路径为 /goods/:id
 const toDetail = () => {
   // 注意：props.goods.id 必须存在且唯一
